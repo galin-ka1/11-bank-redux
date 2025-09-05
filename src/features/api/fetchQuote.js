@@ -10,4 +10,3 @@ export const fetchQuote = () => {
             .catch(()=> dispatch(putQuote('Failed to fetch')))
     }
 }
-//todo fix put qoute
