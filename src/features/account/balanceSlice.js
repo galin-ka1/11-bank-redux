@@ -2,20 +2,17 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const balanceSlice = createSlice({
     name: 'balance',
-    initialState: {
-        balance: 0,
-    },
+    initialState: 0,
     reducers: {
         deposit: (state, action) => {
-            state.balance = state.balance + action.payload;
+            return state + action.payload;
         },
         withdraw: (state, action) => {
-            state.balance = state.balance >= action.payload
-                ? state.balance - action.payload
-                : state.balance;
-        },
+            return state - action.payload < 0 ? state : state - action.payload;
+        }
     }
 });
 
-export const { withdraw, deposit } = balanceSlice.actions;
+export const { deposit, withdraw } = balanceSlice.actions;
 export default balanceSlice.reducer;
+
